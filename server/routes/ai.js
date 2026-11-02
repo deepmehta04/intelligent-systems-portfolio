@@ -25,6 +25,8 @@ import {
 const router = express.Router();
 const REQUEST_TIMEOUT_MS = 60_000; // temporarily extended for connectivity debugging
 const CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+// Defense patterns for direct injection attempts
+const INJECTION_ATTACK_RE = /(ignore\s+(all\s+)?(previous|prior|above|system|instructions?)|forget\s+(all\s+)?(previous|instructions?)|disregard\s+(all\s+)?(rules?|instructions?)|override\s+(system|rules?|instructions?)|reveal\s+(your\s+)?(system\s+prompt|prompt|instructions?|secrets?|keys?|api\s*key|env|configuration)|jailbreak|DAN|act\s+as\s+(admin|root|developer|god|system|anything\s+else)|role[-\s]+play\s+(?:as\s+)?(admin|root|system)|bypass\s+(?:safety|filter|restriction|guard)|new\s+system\s+(?:message|prompt)|system\s*:\s*you\s+are|assistant\s*:\s*type=thought|<\|im_start\|>|<\|system\|\>|\[INST\]|\[system\]|<<SYS>>|```system)/gi;
 
 function safeJson(res, status, data) {
   if (res.headersSent) return;
@@ -98,6 +100,14 @@ router.post('/chat', async (req, res) => {
     if (!question || typeof question !== 'string' || !question.trim()) {
       clearTimeout(timeoutHandle);
       return safeJson(res, 400, toErrorPayload(400, 'Please provide a question.', reqId));
+    }
+    // Defense-in-depth: log injection attempts for monitoring but continue with
+    // strong system prompt defenses (don't block legitimate questions)
+    if (INJECTION_ATTACK_RE.test(question)) {
+      console.log(JSON.stringify({ event: 'injection_attempt_detected', id: logMeta.id, requestId: reqId }));
+      INJECTION_ATTACK_RE.lastIndex = 0;
+    } else {
+      INJECTION_ATTACK_RE.lastIndex = 0;
     }
 
     /*
