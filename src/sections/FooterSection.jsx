@@ -1,11 +1,11 @@
-import { Github, Linkedin, Code, ExternalLink, Mail } from 'lucide-react';
+import { Github, Linkedin, Code, ExternalLink, Mail, BookOpen, PenTool } from 'lucide-react';
 import profileData from '../data/profile.json';
 
 const pc = profileData.contact || {};
 
 const LINKS_LEFT = [
-  { label: 'GitHub', url: pc.github ? `https://${pc.github}` : 'https://github.com/Deep084-bot', icon: Github },
-  { label: 'LinkedIn', url: pc.linkedin ? `https://${pc.linkedin}` : 'https://linkedin.com/in/deepmehta', icon: Linkedin },
+  { label: 'GitHub', url: pc.github ? `https://${pc.github}` : 'https://github.com/deepmehta04', icon: Github },
+  { label: 'LinkedIn', url: pc.linkedin ? `https://${pc.linkedin}` : 'https://www.linkedin.com/in/deep-04-mehta/', icon: Linkedin },
   { label: 'Email', url: `mailto:${pc.email || 'dpmehta1211@gmail.com'}`, icon: Mail },
 ];
 
@@ -14,6 +14,8 @@ const LINKS_RIGHT = [
   { label: 'CodeChef', url: 'https://www.codechef.com/users/deep04_mehta', icon: ExternalLink },
   { label: 'Codeforces', url: 'https://codeforces.com/profile/dpmehta1211', icon: ExternalLink },
   { label: 'GeeksforGeeks', url: 'https://www.geeksforgeeks.org/profile/deep084?tab=activity', icon: ExternalLink },
+  { label: 'Medium', url: 'https://medium.com/@dpmehta1211', icon: PenTool },
+  { label: 'Hashnode', url: 'https://hashnode.com/@void0', icon: BookOpen },
 ];
 
 export const FooterSection = () => (

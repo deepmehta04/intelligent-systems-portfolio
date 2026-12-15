@@ -7,7 +7,7 @@
       "description": "Designed and implemented a backend-focused university management system (role-based APIs, PostgreSQL schemas, transactional workflows).",
       "date": "2026-01-01",
       "icon": "server",
-      "proof": "https://github.com/Deep084-bot/sums"
+      "proof": "https://github.com/deepmehta04/sums"
     },
     {
       "id": "portfolio-website",
@@ -16,7 +16,7 @@
       "description": "Built a dynamic portfolio with Markdown-driven engineering notes and a Gemini-powered assistant for contextual interactions.",
       "date": "2026-05-01",
       "icon": "browser",
-      "proof": "https://github.com/Deep084-bot/portfolio-website"
+      "proof": "https://github.com/deepmehta04/portfolio-website"
     },
     {
       "id": "github-analyzer",
@@ -25,7 +25,7 @@
       "description": "Developed a repository analytics dashboard using GitHub APIs and Chart.js.",
       "date": "2026-04-01",
       "icon": "chart",
-      "proof": "https://github.com/Deep084-bot/github-analyzer"
+      "proof": "https://github.com/deepmehta04/github-analyzer"
     },
     {
       "id": "dsa-practice",

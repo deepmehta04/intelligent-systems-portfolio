@@ -2,13 +2,13 @@
   "dynamicProjects": [
     {
       "id": "resyntha",
-      "repo": "Deep084-bot/resyntha",
+      "repo": "deepmehta04/resyntha",
       "branch": "main",
       "portfolioPath": "portfolio.json"
     },
     {
       "id": "atlas",
-      "repo": "Deep084-bot/atlas",
+      "repo": "deepmehta04/atlas",
       "branch": "main",
       "portfolioPath": "portfolio.json"
     }
