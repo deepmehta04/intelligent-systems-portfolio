@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Code, ArrowRight, Send, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
+import { Mail, Github, Linkedin, Code, ArrowRight, Send, CheckCircle, AlertCircle, ExternalLink, BookOpen, PenTool } from 'lucide-react';
 import { Section, PageContainer, Stack, Flex } from '../layout';
 import { SectionTitle, Button, Input, Textarea } from '../primitives';
 import { FadeIn, SlideIn } from '../animations';
@@ -8,8 +8,8 @@ import { FadeIn, SlideIn } from '../animations';
 import profileData from '../data/profile.json';
 const pc = profileData.contact || {};
 const SOCIAL_LINKS = [
-  { label: 'GitHub', url: pc.github ? `https://${pc.github}` : 'https://github.com/Deep084-bot', icon: Github },
-  { label: 'LinkedIn', url: pc.linkedin ? `https://${pc.linkedin}` : 'https://linkedin.com/in/deepmehta', icon: Linkedin },
+  { label: 'GitHub', url: pc.github ? `https://${pc.github}` : 'https://github.com/deepmehta04', icon: Github },
+  { label: 'LinkedIn', url: pc.linkedin ? `https://${pc.linkedin}` : 'https://www.linkedin.com/in/deep-04-mehta/', icon: Linkedin },
   { label: 'LeetCode', url: pc.leetcode ? `https://${pc.leetcode}` : 'https://leetcode.com/u/Deep04_Mehta/', icon: Code },
   { label: 'Email', url: `mailto:${pc.email || 'dpmehta1211@gmail.com'}`, icon: Mail },
 ];
@@ -18,6 +18,11 @@ const PLATFORM_LINKS = [
   { label: 'CodeChef', url: 'https://www.codechef.com/users/deep04_mehta', icon: ExternalLink },
   { label: 'Codeforces', url: 'https://codeforces.com/profile/dpmehta1211', icon: ExternalLink },
   { label: 'GeeksforGeeks', url: 'https://www.geeksforgeeks.org/profile/deep084?tab=activity', icon: ExternalLink },
+];
+
+const BLOG_LINKS = [
+  { label: 'Medium', url: 'https://medium.com/@dpmehta1211', icon: PenTool },
+  { label: 'Hashnode', url: 'https://hashnode.com/@void0', icon: BookOpen },
 ];
 
 const INITIAL_FORM = { name: '', email: '', message: '' };
@@ -142,6 +147,29 @@ export const ContactSection = () => {
                   <h3 className="text-sm font-semibold text-neutral-300 mb-3">Coding Profiles</h3>
                   <div className="grid grid-cols-2 gap-3">
                     {PLATFORM_LINKS.map((link) => {
+                      const Icon = link.icon;
+                      return (
+                        <motion.a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          whileHover={{ scale: 1.05 }}
+                          className="flex items-center gap-2 px-4 py-3 bg-neutral-800 border border-neutral-700 hover:border-accent-500/50 rounded-lg transition-all"
+                        >
+                          <Icon className="w-4 h-4" />
+                          <span className="text-sm font-medium">{link.label}</span>
+                        </motion.a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Blogs */}
+                <div>
+                  <h3 className="text-sm font-semibold text-neutral-300 mb-3">Blogs</h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    {BLOG_LINKS.map((link) => {
                       const Icon = link.icon;
                       return (
                         <motion.a

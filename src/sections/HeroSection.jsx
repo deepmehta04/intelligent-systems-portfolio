@@ -150,7 +150,7 @@ export const HeroSection = () => {
                   variant="outline"
                   size="lg"
                   onClick={() => {
-                    window.open('https://github.com/Deep084-bot', '_blank', 'noopener');
+                    window.open('https://github.com/deepmehta04', '_blank', 'noopener');
                   }}
                 >
                   <Github className="w-5 h-5" />

@@ -1,5 +1,5 @@
 const GITHUB_API = 'https://api.github.com';
-const OWNER = 'Deep084-bot';
+const OWNER = 'deepmehta04';
 const REPO = 'engineering-notes';
 const CACHE_KEY = 'gh-engineering-notes';
 const CACHE_TTL = 5 * 60 * 1000;

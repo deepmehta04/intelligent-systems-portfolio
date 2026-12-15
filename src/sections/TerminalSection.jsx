@@ -477,7 +477,7 @@ ${PROFILE.currentlyLearning ? 'Currently Learning:\n' + PROFILE.currentlyLearnin
       }
 
       case 'github':
-        return 'Opening GitHub profile...\nhttps://github.com/Deep084-bot';
+        return 'Opening GitHub profile...\nhttps://github.com/deepmehta04';
 
       case 'resume':
         return 'Resume feature coming soon. For now, connect via email or LinkedIn.';
@@ -514,7 +514,7 @@ ${cups > 5 ? 'Warning: Approaching caffeine threshold.' : 'Caffeine levels optim
   Resume:     Available on request
   Portfolio:  https://deepmehta.dev
   Email:      ${PROFILE.contact?.email || 'available in profile'}
-  GitHub:     github.com/Deep084-bot
+  GitHub:     github.com/deepmehta04
 
   System ready for technical interview.
   Type 'contact' for more details.`;
@@ -783,8 +783,8 @@ Available commands:
 
       case 'open': {
         const targets = {
-          github: 'https://github.com/Deep084-bot',
-          linkedin: 'https://linkedin.com/in/deepmehta',
+          github: 'https://github.com/deepmehta04',
+          linkedin: 'https://www.linkedin.com/in/deep-04-mehta/',
           leetcode: 'https://leetcode.com/u/Deep04_Mehta/',
           codechef: 'https://www.codechef.com/users/deep04_mehta',
           codeforces: 'https://codeforces.com/profile/dpmehta1211',
