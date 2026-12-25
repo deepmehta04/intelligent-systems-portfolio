@@ -1,0 +1,29 @@
+[
+  {
+    "id": "hackout-2025",
+    "title": "DAU HackOut 2025 – Finalist",
+    "org": "DA-IICT",
+    "year": 2025,
+    "type": "hackathon"
+  },
+  {
+    "id": "leetcode",
+    "title": "970+ problems solved on LeetCode",
+    "detail": "Contest rating 1679, top 16%",
+    "type": "competitive-programming",
+    "link": "https://leetcode.com/u/Deep04_Mehta/"
+  },
+  {
+    "id": "codechef",
+    "title": "3-star on CodeChef",
+    "detail": "Rating 1668",
+    "type": "competitive-programming",
+    "link": "https://www.codechef.com/users/deep04_mehta"
+  },
+  {
+    "id": "encore",
+    "title": "Joint Secretary, Encore – Music Club",
+    "org": "IIIT Vadodara",
+    "type": "leadership"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "petrostaff-freelance",
+    "type": "freelance",
+    "title": "Full-Stack Developer",
+    "org": "PetroStaff (Workforce Management Platform)",
+    "client": "3-pump petrol chain",
+    "period": "Aug 2026 – Dec 2026",
+    "location": "Remote",
+    "current": true,
+    "stack": [
+      "Flutter",
+      "Node.js",
+      "PostgreSQL",
+      "TensorFlow Lite"
+    ],
+    "highlights": [
+      "Building an attendance and payroll platform as three Flutter apps (kiosk, admin, worker) sharing one Node.js / PostgreSQL REST API with role-based access and audit logging.",
+      "Designing an offline-first face-recognition kiosk: on-device MobileFaceNet embeddings (TFLite), encrypted local storage, and idempotent batch sync to the server.",
+      "Implementing payroll rules (leave deductions, allowances, interest-free debt recovery) and shift scheduling with reusable weekly schedules."
+    ],
+    "projectId": "petrostaff"
+  },
+  {
+    "id": "brain-aging-research",
+    "type": "research",
+    "title": "Undergraduate Researcher – Brain Aging Analytics",
+    "org": "IIIT Vadodara",
+    "advisor": "Prof. Dr. Sanjay Saxena",
+    "period": "Oct 2026 – Dec 2026",
+    "location": "Gujarat, India",
+    "current": true,
+    "stack": [
+      "Python",
+      "MRI segmentation",
+      "ComBat-GAM",
+      "GAM modelling"
+    ],
+    "highlights": [
+      "Reproducing the iSTAGING 'Brain Chart of Aging' pipeline (Habes et al., Alzheimer's & Dementia, 2020) on public MRI data (IXI, OASIS-3, ADNI): brain segmentation, white-matter-lesion segmentation, ComBat-GAM harmonization, and SPARE-BA / SPARE-AD scoring.",
+      "Building GAM-based isocontour charts linking brain age, white-matter disease, and cognition; validating brain-age error and SPARE-AD AUC on held-out subjects."
+    ]
+  }
+]

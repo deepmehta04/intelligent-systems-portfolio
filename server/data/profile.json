@@ -1,42 +1,136 @@
 {
   "name": "Deep Mehta",
-  "title": "Backend Systems & AI Engineering",
-  "shortHeadline": "CS student focused on backend infrastructure, AI systems, distributed software, production-oriented engineering, and scalable backend architecture.",
+  "title": "Backend & AI Engineer",
+  "shortHeadline": "CS undergraduate building backend systems, RAG platforms and on-device ML apps, with research experience in medical-imaging analytics.",
   "location": "Gujarat, India",
   "institution": "IIIT Vadodara",
   "institutionFull": "Indian Institute of Information Technology, Vadodara",
   "degree": "BTech Computer Science & Engineering",
-  "cgpa": 8.88,
+  "cgpa": 8.85,
   "degreePeriod": "2024-2028",
-  "bio": "Computer Science student focused on backend engineering, AI systems, distributed systems, and production-oriented software. Interested in how scalable systems are architected — from API design, middleware, and database modeling to distributed coordination, vector search, and system behavior under load. Builds practical projects across the backend-AI spectrum, from research intelligence pipelines and RAG platforms to university management systems. Works through problems methodically across DSA platforms. Curious about operating systems, computer networks, database internals, and what makes production systems reliable.",
+  "bio": "Computer Science undergraduate at IIIT Vadodara who builds production-minded systems across backend, AI and mobile. Shipped Atlas, a multi-tenant document RAG platform; Surface, a distributed 3D inspection platform with a fault-tolerant worker cluster; and an offline-first face-recognition payroll system for a paying client. Also doing undergraduate research reproducing the iSTAGING brain-aging pipeline on public MRI data. Solves algorithmic problems regularly (LeetCode 1679, CodeChef 3-star) and plays music.",
   "identity": {
-    "primaryRoles": ["Backend Systems Engineer", "AI Engineering Practitioner", "Distributed Software Developer", "Production-Oriented Engineer"],
+    "primaryRoles": [
+      "Backend Engineer",
+      "AI Systems Engineer",
+      "Full-Stack & Mobile Developer",
+      "Undergraduate Researcher"
+    ],
     "corePositioning": "Computer science student focused on backend systems, AI engineering, distributed software, and production-oriented engineering with scalable backend architecture as the through line.",
     "portfolioMessage": "A student engineer focused on building production-quality backend systems, exploring AI infrastructure patterns, and developing scalable software through consistent engineering practice."
   },
-  "technicalInterests": ["Backend Systems", "AI Engineering", "Distributed Systems", "Production Software", "RAG", "Databases", "System Design", "APIs", "Problem Solving"],
+  "technicalInterests": [
+    "Backend Systems",
+    "AI Engineering",
+    "Distributed Systems",
+    "Production Software",
+    "RAG",
+    "Databases",
+    "System Design",
+    "APIs",
+    "Problem Solving"
+  ],
   "currentFocus": {
-    "academics": ["Computer Networks", "Operating Systems", "Machine Learning"],
-    "engineering": ["Backend System Design", "RAG and AI System Architecture", "Distributed Systems Fundamentals", "Production Engineering Patterns"],
-    "projectFocus": ["Building Resyntha and Atlas as flagship projects", "Deepening understanding of AI infrastructure", "Developing production-ready backend patterns"]
+    "academics": [
+      "Computer Networks",
+      "Operating Systems",
+      "Machine Learning"
+    ],
+    "engineering": [
+      "Backend System Design",
+      "RAG and AI System Architecture",
+      "Distributed Systems Fundamentals",
+      "Production Engineering Patterns"
+    ],
+    "projectFocus": [
+      "Delivering PetroStaff for a freelance client",
+      "Brain-aging analytics research",
+      "Atlas, Surface and Resyntha as flagship projects"
+    ]
   },
-  "strengths": ["Backend Systems Design", "AI Infrastructure Thinking", "Problem Solving", "Architecture Reasoning", "Engineering Consistency", "Full-Project Ownership"],
+  "strengths": [
+    "Backend Systems Design",
+    "AI Infrastructure Thinking",
+    "Problem Solving",
+    "Architecture Reasoning",
+    "Engineering Consistency",
+    "Full-Project Ownership"
+  ],
   "comfortableTechnologies": {
-    "languages": ["Java", "JavaScript", "Python", "SQL", "TypeScript"],
-    "backend": ["Node.js", "Express.js", "FastAPI", "PostgreSQL"],
-    "frontend": ["React", "TypeScript", "Tailwind CSS"],
-    "databases": ["PostgreSQL", "pgvector", "Redis", "MongoDB"],
-    "devops": ["Docker", "GitHub Actions"],
-    "ai_ml": ["RAG", "Vector Search", "LLM Integration", "Groq API", "Gemini API"]
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Dart",
+      "SQL"
+    ],
+    "backend": [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "REST APIs",
+      "Celery",
+      "JWT / Session Auth"
+    ],
+    "frontend": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "MongoDB"
+    ],
+    "devops": [
+      "Docker",
+      "GitHub Actions"
+    ],
+    "ai_ml": [
+      "RAG",
+      "Embeddings",
+      "Vector Search",
+      "LLM Applications",
+      "LangGraph",
+      "PyTorch",
+      "OpenCV",
+      "TensorFlow Lite"
+    ],
+    "mobile": [
+      "Flutter",
+      "Dart"
+    ]
   },
-  "currentlyLearning": ["Distributed Systems", "Docker and Containerization", "CI/CD Workflows", "System Design", "AI Engineering Patterns", "Computer Networks", "Operating Systems"],
-  "careerDirection": ["Infrastructure Engineer", "Backend Engineer", "AI Systems Engineer"],
+  "currentlyLearning": [
+    "Distributed Systems",
+    "Docker and Containerization",
+    "CI/CD Workflows",
+    "System Design",
+    "AI Engineering Patterns",
+    "Computer Networks",
+    "Operating Systems"
+  ],
+  "careerDirection": [
+    "Infrastructure Engineer",
+    "Backend Engineer",
+    "AI Systems Engineer"
+  ],
   "engineeringMindset": {
     "approach": "Focused on building production-quality systems while continuously improving engineering depth and technical understanding.",
     "learningStyle": "Learns through projects, implementation, experimentation, and deep exploration of system behavior.",
     "philosophy": "Strong engineering comes from understanding systems deeply, solving problems consistently, and building real applications thoughtfully."
   },
-  "personalitySignals": ["Curious builder", "Engineering-focused learner", "Analytical thinker", "System-oriented developer", "Growth-driven technologist"],
+  "personalitySignals": [
+    "Curious builder",
+    "Engineering-focused learner",
+    "Analytical thinker",
+    "System-oriented developer",
+    "Growth-driven technologist"
+  ],
   "contact": {
     "email": "dpmehta1211@gmail.com",
     "github": "github.com/deepmehta04",
@@ -45,5 +139,11 @@
     "codechef": "codechef.com/users/deep04_mehta",
     "codeforces": "codeforces.com/profile/dpmehta1211",
     "geeksforgeeks": "geeksforgeeks.org/profile/deep084"
+  },
+  "education": {
+    "institution": "Indian Institute of Information Technology, Vadodara (Gandhinagar Campus)",
+    "degree": "B.Tech, Computer Science & Engineering",
+    "period": "2024 – 2028",
+    "cgpa": 8.85
   }
 }

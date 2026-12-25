@@ -1,32 +1,188 @@
 [
   {
     "category": "Backend Systems",
-    "skills": ["Node.js", "Express", "FastAPI", "REST APIs", "Authentication", "Middleware", "Pipeline Architecture"],
-    "keywords": ["backend", "api", "fastapi", "node", "express", "pipeline", "auth", "rest", "middleware"]
+    "skills": [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST APIs",
+      "JWT / Session Auth",
+      "Celery",
+      "Job Orchestration",
+      "Role-Based Access Control"
+    ],
+    "keywords": [
+      "backend",
+      "api",
+      "fastapi",
+      "node",
+      "express",
+      "pipeline",
+      "auth",
+      "rest",
+      "middleware",
+      "celery",
+      "jobs",
+      "rbac",
+      "jwt"
+    ]
   },
   {
     "category": "Databases",
-    "skills": ["PostgreSQL", "pgvector", "Redis", "MongoDB", "MySQL"],
-    "keywords": ["database", "postgresql", "pgvector", "redis", "mongodb", "mysql", "vector", "cache"]
+    "skills": [
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "MongoDB",
+      "MySQL"
+    ],
+    "keywords": [
+      "database",
+      "postgresql",
+      "pgvector",
+      "redis",
+      "mongodb",
+      "mysql",
+      "vector",
+      "cache"
+    ]
+  },
+  {
+    "category": "Languages",
+    "skills": [
+      "Java",
+      "C++",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Dart",
+      "SQL"
+    ],
+    "keywords": [
+      "java",
+      "c++",
+      "python",
+      "javascript",
+      "typescript",
+      "dart",
+      "sql"
+    ]
   },
   {
     "category": "AI Systems",
-    "skills": ["Retrieval-Augmented Generation", "Semantic Search", "Vector Databases", "Prompt Engineering", "LLM Integration", "OCR Pipelines"],
-    "keywords": ["rag", "retrieval", "semantic", "vector", "prompt", "llm", "ocr", "embeddings"]
+    "skills": [
+      "RAG",
+      "Embeddings",
+      "Vector Search (pgvector, HNSW)",
+      "LLM Applications",
+      "LangGraph",
+      "Prompt Engineering"
+    ],
+    "keywords": [
+      "rag",
+      "retrieval",
+      "semantic",
+      "vector",
+      "prompt",
+      "llm",
+      "ocr",
+      "embeddings",
+      "langgraph",
+      "hnsw"
+    ]
+  },
+  {
+    "category": "Mobile & On-Device ML",
+    "skills": [
+      "Flutter",
+      "Dart",
+      "TensorFlow Lite",
+      "MobileFaceNet",
+      "Offline-First Sync"
+    ],
+    "keywords": [
+      "flutter",
+      "dart",
+      "mobile",
+      "tflite",
+      "on-device",
+      "offline"
+    ]
+  },
+  {
+    "category": "ML & Computer Vision",
+    "skills": [
+      "PyTorch",
+      "OpenCV",
+      "EfficientNet",
+      "Medical-Image Analysis (MRI)",
+      "ComBat-GAM / GAM modelling"
+    ],
+    "keywords": [
+      "pytorch",
+      "opencv",
+      "cnn",
+      "mri",
+      "gam",
+      "segmentation",
+      "computer vision"
+    ]
   },
   {
     "category": "Frontend",
-    "skills": ["React", "TypeScript", "TailwindCSS", "Vite", "Chart.js"],
-    "keywords": ["react", "typescript", "tailwind", "vite", "frontend", "chart", "visualization"]
+    "skills": [
+      "React",
+      "TypeScript",
+      "Three.js / WebGL",
+      "TailwindCSS",
+      "HTML / CSS"
+    ],
+    "keywords": [
+      "react",
+      "typescript",
+      "tailwind",
+      "vite",
+      "frontend",
+      "chart",
+      "visualization",
+      "three.js",
+      "webgl"
+    ]
   },
   {
     "category": "Engineering Foundations",
-    "skills": ["DSA", "Operating Systems", "Computer Networks", "DBMS", "OOP"],
-    "keywords": ["dsa", "algorithms", "operating systems", "networks", "dbms", "oop"]
+    "skills": [
+      "DSA",
+      "Operating Systems",
+      "Computer Networks",
+      "DBMS",
+      "OOP"
+    ],
+    "keywords": [
+      "dsa",
+      "algorithms",
+      "operating systems",
+      "networks",
+      "dbms",
+      "oop"
+    ]
   },
   {
     "category": "Currently Exploring",
-    "skills": ["Distributed Systems", "Docker", "CI/CD", "Cloud", "System Design"],
-    "keywords": ["distributed", "docker", "ci/cd", "cloud", "system design", "scalability"]
+    "skills": [
+      "Distributed Systems",
+      "Docker",
+      "CI/CD",
+      "Cloud",
+      "System Design"
+    ],
+    "keywords": [
+      "distributed",
+      "docker",
+      "ci/cd",
+      "cloud",
+      "system design",
+      "scalability"
+    ]
   }
 ]

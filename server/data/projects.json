@@ -1,9 +1,217 @@
 [
   {
+    "id": "atlas",
+    "title": "Atlas",
+    "shortDescription": "Production multi-tenant document RAG platform: secure ingestion, pgvector semantic retrieval, and citation-grounded streaming conversations.",
+    "tags": [
+      "Backend",
+      "AI",
+      "RAG",
+      "Semantic Search",
+      "pgvector"
+    ],
+    "status": "Live",
+    "level": "production",
+    "featured": true,
+    "role": "Solo developer",
+    "period": "2026",
+    "links": {
+      "github": "https://github.com/deepmehta04/atlas-rag-platform",
+      "live": "https://atlas-rag-platform.vercel.app"
+    },
+    "cover": "/images/projects/atlas.png",
+    "overview": {
+      "problem": "Q&A over private documents is only useful if answers can be verified. Generic chatbots give black-box answers, and multi-user document apps risk leaking one tenant's data to another.",
+      "solution": "Atlas lets each tenant upload documents, retrieves the most relevant chunks with vector search, and streams answers that cite the exact source passages, with tenant isolation enforced in the backend."
+    },
+    "architecture": "React frontend, Node.js backend structured with dependency injection and a repository-service pattern. Ingestion pipeline: PDF text extraction, recursive chunking, BAAI/bge-small-en-v1.5 embeddings (HuggingFace), stored in PostgreSQL with a pgvector HNSW index. Answers are generated with Groq and streamed to the client over Server-Sent Events. Better Auth provides PostgreSQL-backed sessions. Deployed on Vercel (frontend), Render (backend) and Neon (database).",
+    "challenges": [
+      "Keeping ingestion, retrieval and generation as separate layers so each can change independently",
+      "Choosing chunk size and overlap so retrieved passages stay coherent and citable",
+      "Tuning pgvector HNSW indexing for fast approximate nearest-neighbour search",
+      "Streaming citation-grounded answers over SSE without breaking the response mid-stream",
+      "Isolating tenants' documents and conversations at the data-access layer"
+    ],
+    "learnings": "Practical RAG design end to end: chunking and embedding trade-offs, vector indexing, streaming response design, and structuring a backend with dependency injection so it stays testable.",
+    "tech": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "pgvector",
+      "Better Auth",
+      "Groq",
+      "HuggingFace",
+      "SSE",
+      "Vercel",
+      "Render",
+      "Neon"
+    ],
+    "category": [
+      "backend",
+      "ai",
+      "rag",
+      "projects"
+    ],
+    "keywords": [
+      "rag",
+      "retrieval",
+      "pgvector",
+      "hnsw",
+      "semantic search",
+      "citation",
+      "streaming",
+      "sse",
+      "multi-tenant",
+      "embeddings",
+      "bge",
+      "better auth",
+      "groq"
+    ]
+  },
+  {
+    "id": "surface",
+    "title": "Surface",
+    "shortDescription": "Distributed 3D structural inspection platform: point-cloud and mesh review in the browser, a crack-detection model, and a fault-tolerant worker cluster.",
+    "tags": [
+      "Backend",
+      "Distributed Systems",
+      "Computer Vision",
+      "WebGL"
+    ],
+    "status": "Live",
+    "level": "prototype",
+    "featured": true,
+    "role": "Frontend dashboard, API layer, job orchestration, crack classifier",
+    "team": "Team of 4",
+    "period": "2026",
+    "links": {
+      "github": "https://github.com/deepmehta04/Surface-reconstruction",
+      "live": "https://surface-72gv.onrender.com"
+    },
+    "cover": "/images/projects/surface.png",
+    "overview": {
+      "problem": "Inspecting structures from scans means processing heavy 3D data and long-running ML jobs, then letting engineers review the results visually. Jobs must survive worker crashes without losing work.",
+      "solution": "Surface accepts uploads, fans work out to a Celery/Redis worker cluster, and delivers results to a React/Three.js dashboard with a point-cloud and mesh viewer, a deviation heatmap, and crack bounding-box overlays."
+    },
+    "architecture": "React + TypeScript + Three.js review dashboard (WebGL). FastAPI endpoints handle upload, progress polling and artifact delivery. Celery workers coordinated through Redis run the processing pipeline, with heartbeats, lease-based failover and crash recovery. An EfficientNet-B0 crack classifier (PyTorch, trained on SDNET2018) is integrated into the pipeline alongside OpenCV processing.",
+    "challenges": [
+      "Detecting dead workers and reassigning their jobs safely using heartbeats and leases",
+      "Recovering in-flight jobs after a crash without duplicating or losing work",
+      "Rendering large point clouds and meshes smoothly in WebGL",
+      "Surfacing job progress and large result artifacts through a simple polling API",
+      "Integrating a trained classifier into an asynchronous pipeline"
+    ],
+    "learnings": "Designing fault-tolerant job orchestration, working across a team on a shared backend contract, and testing distributed behaviour (the backend is covered by 180 automated tests).",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "FastAPI",
+      "Celery",
+      "Redis",
+      "PyTorch",
+      "OpenCV",
+      "EfficientNet-B0",
+      "SDNET2018"
+    ],
+    "category": [
+      "backend",
+      "distributed-systems",
+      "ai",
+      "projects"
+    ],
+    "keywords": [
+      "distributed",
+      "celery",
+      "redis",
+      "failover",
+      "lease",
+      "heartbeat",
+      "three.js",
+      "webgl",
+      "point cloud",
+      "mesh",
+      "computer vision",
+      "crack detection",
+      "efficientnet",
+      "pytorch",
+      "fastapi"
+    ]
+  },
+  {
+    "id": "petrostaff",
+    "title": "PetroStaff",
+    "shortDescription": "Attendance and payroll platform for a 3-pump petrol chain: three Flutter apps on one Node.js/PostgreSQL API, with an offline-first face-recognition kiosk.",
+    "tags": [
+      "Full-Stack",
+      "Mobile",
+      "On-device ML",
+      "Freelance"
+    ],
+    "status": "In Development",
+    "level": "production",
+    "featured": true,
+    "role": "Full-stack developer (freelance)",
+    "period": "Aug 2026 – Present",
+    "private": true,
+    "links": {},
+    "cover": "/images/projects/petrostaff.png",
+    "overview": {
+      "problem": "A multi-pump petrol business needed reliable worker attendance and payroll, including at sites with poor connectivity, and a way to stop buddy-punching.",
+      "solution": "A kiosk app marks attendance by face recognition running on-device, an admin app manages staff, shifts and payroll, and a worker app shows each person's own records. All three talk to one REST API."
+    },
+    "architecture": "Three Flutter apps (kiosk, admin, worker) sharing one Node.js + PostgreSQL REST API with role-based access control and audit logging. The kiosk is offline-first: MobileFaceNet embeddings computed on-device with TensorFlow Lite, encrypted local storage, and idempotent batch sync to the server when connectivity returns. The payroll engine applies leave deductions, allowances and interest-free debt recovery, and shift scheduling uses reusable weekly schedules.",
+    "challenges": [
+      "Making sync idempotent so retried offline batches never double-count attendance",
+      "Running face recognition fully on-device with embeddings stored securely",
+      "Modelling payroll rules (deductions, allowances, debt recovery) correctly and auditably",
+      "Keeping three apps consistent against a single API with role-based access"
+    ],
+    "learnings": "Offline-first design, on-device ML with TFLite, and delivering software against a real client's operational rules.",
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Node.js",
+      "PostgreSQL",
+      "TensorFlow Lite",
+      "MobileFaceNet"
+    ],
+    "category": [
+      "fullstack",
+      "mobile",
+      "ai",
+      "projects"
+    ],
+    "keywords": [
+      "flutter",
+      "dart",
+      "payroll",
+      "attendance",
+      "face recognition",
+      "tflite",
+      "mobilefacenet",
+      "offline-first",
+      "idempotent",
+      "rbac",
+      "audit",
+      "freelance",
+      "client"
+    ]
+  },
+  {
     "id": "resyntha",
     "title": "Resyntha",
     "shortDescription": "Multi-Agent Research Intelligence Platform for automated literature review, multi-provider retrieval, structured knowledge extraction, research landscape generation, and research gap detection.",
-    "tags": ["Backend", "AI", "Research", "Pipeline", "FastAPI", "PostgreSQL", "Redis", "Groq"],
+    "tags": [
+      "Backend",
+      "AI",
+      "Research",
+      "Pipeline",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Groq"
+    ],
     "status": "In Development",
     "featured": true,
     "overview": {
@@ -19,40 +227,111 @@
       "Implementing caching strategies across API sources to respect rate limits"
     ],
     "learnings": "Deepened understanding of pipeline architecture design, asynchronous task orchestration, multi-agent coordination patterns, and building observability into distributed data workflows.",
-    "tech": ["FastAPI", "PostgreSQL", "Redis", "React", "TypeScript", "TanStack Query", "SQLAlchemy", "ARQ", "Semantic Scholar", "OpenAlex", "arXiv", "Groq"],
-    "category": ["backend", "ai", "research", "projects"],
-    "keywords": ["research", "literature review", "multi-agent", "pipeline", "fastapi", "semantic scholar", "arxiv", "rag", "knowledge extraction", "groq", "multi-provider"]
+    "tech": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "SQLAlchemy",
+      "ARQ",
+      "Semantic Scholar",
+      "OpenAlex",
+      "arXiv",
+      "Groq"
+    ],
+    "category": [
+      "backend",
+      "ai",
+      "research",
+      "projects"
+    ],
+    "keywords": [
+      "research",
+      "literature review",
+      "multi-agent",
+      "pipeline",
+      "fastapi",
+      "semantic scholar",
+      "arxiv",
+      "rag",
+      "knowledge extraction",
+      "groq",
+      "multi-provider"
+    ],
+    "level": "prototype",
+    "role": "Solo developer",
+    "links": {
+      "github": "https://github.com/deepmehta04/resyntha-platform",
+      "live": "https://resyntha-platform.vercel.app"
+    },
+    "cover": "/images/projects/resyntha.png"
   },
   {
-    "id": "atlas",
-    "title": "Atlas",
-    "shortDescription": "Production-grade Retrieval-Augmented Generation platform with OCR pipeline, pgvector semantic search, streaming citation-aware generation, and modular backend.",
-    "tags": ["Backend", "AI", "RAG", "Semantic Search", "OCR", "pgvector"],
-    "status": "In Development",
-    "featured": true,
-    "overview": {
-      "problem": "Traditional search and Q&A systems lack document-grounded, citation-aware responses. Users need answers that are verifiable against source material, not black-box LLM outputs.",
-      "solution": "Atlas ingests documents through an OCR pipeline, generates vector embeddings, stores them in pgvector for semantic search, and serves citation-grounded answers with streaming responses. A modular backend separates ingestion, retrieval, generation, and authentication layers."
-    },
-    "architecture": "Modular FastAPI backend with distinct ingestion, retrieval, generation, and auth services. OCR pipeline normalizes scanned documents before vector embedding. pgvector enables efficient hybrid search combining dense and sparse retrieval. Better Auth handles session and API key management. Streaming responses deliver citation-aware AI outputs in real time. React frontend provides the user interface.",
-    "challenges": [
-      "Designing a modular architecture where ingestion, retrieval, and generation can scale independently",
-      "Building an OCR pipeline that normalizes diverse document formats into clean text",
-      "Implementing hybrid search (dense + sparse) over pgvector for optimal relevance",
-      "Streaming citation-grounded responses without breaking the document context window"
+    "id": "sums",
+    "title": "SUMS - Smart University Management System",
+    "shortDescription": "Role-based university management system focusing on academic workflows and placement processes.",
+    "tags": [
+      "Backend",
+      "PostgreSQL",
+      "Node.js"
     ],
-    "learnings": "Explored RAG architecture patterns, embedding strategies for domain-specific retrieval, streaming response design, and modular backend decomposition for AI systems.",
-    "tech": ["OCR Pipeline", "pgvector", "Better Auth", "Semantic Search", "Streaming Responses", "Citation-Aware AI", "Vector Embeddings", "Modular Backend", "React", "TypeScript"],
-    "category": ["backend", "ai", "rag", "projects"],
-    "keywords": ["rag", "retrieval", "ocr", "pgvector", "semantic search", "citation", "streaming", "fastapi", "modular", "embeddings"]
+    "status": "Complete",
+    "featured": false,
+    "overview": {
+      "problem": "University administrative workflows were fragmented and required role-based access control and transactional integrity.",
+      "solution": "Designed normalized PostgreSQL schemas and role-based APIs to support Students, Faculty, and Admin workflows reliably."
+    },
+    "architecture": "Express.js backend, PostgreSQL with normalized schemas, clear role-based routing and validation middleware.",
+    "challenges": [
+      "Designing a BCNF-like normalized schema that supports role-based workflows",
+      "Implementing transactional operations and validation across modules"
+    ],
+    "learnings": "Database normalization practices, API design for role-based systems, and validation pipelines.",
+    "tech": [
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "SQL"
+    ],
+    "category": [
+      "backend",
+      "databases",
+      "projects"
+    ],
+    "keywords": [
+      "university",
+      "management",
+      "postgresql",
+      "role-based",
+      "rbac",
+      "api",
+      "express",
+      "database",
+      "normalization"
+    ],
+    "level": "personal",
+    "links": {
+      "github": "https://github.com/deepmehta04/university-management-system",
+      "live": "https://university-management-system-v1.vercel.app/"
+    }
   },
   {
     "id": "portfolio-website",
     "title": "Engineering Portfolio",
     "shortDescription": "Full-stack engineering portfolio featuring an Engineering Handbook with GitHub-synced notes, an AI assistant with portfolio context, LeetCode telemetry, and a dynamic Markdown content system.",
-    "tags": ["Frontend", "Backend", "AI", "React", "Vite", "Express", "GitHub"],
+    "tags": [
+      "Frontend",
+      "Backend",
+      "AI",
+      "React",
+      "Vite",
+      "Express",
+      "GitHub"
+    ],
     "status": "Complete",
-    "featured": true,
+    "featured": false,
     "overview": {
       "problem": "Traditional portfolios are static and don't reflect engineering depth or system thinking.",
       "solution": "Built a dynamic, JSON/Markdown-driven portfolio with a terminal-inspired UI, an AI assistant that understands project and note context, a GitHub-synced Engineering Handbook, LeetCode telemetry dashboard, and responsive design."
@@ -66,33 +345,52 @@
       "Implementing GitHub-synced markdown content delivery"
     ],
     "learnings": "Improved content architecture, markdown rendering, clean backend integration for AI-assisted interactions, and real-time data fetching patterns.",
-    "tech": ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "Gemini API", "Groq API", "GitHub API", "Markdown"],
-    "category": ["frontend", "backend", "ai", "projects"],
-    "keywords": ["portfolio", "ai assistant", "react", "vite", "express", "markdown", "gemini", "groq", "handbook", "leetcode", "github"]
-  },
-  {
-    "id": "sums",
-    "title": "SUMS - Smart University Management System",
-    "shortDescription": "Role-based university management system focusing on academic workflows and placement processes.",
-    "tags": ["Backend", "PostgreSQL", "Node.js"],
-    "status": "Complete",
-    "featured": true,
-    "overview": {
-      "problem": "University administrative workflows were fragmented and required role-based access control and transactional integrity.",
-      "solution": "Designed normalized PostgreSQL schemas and role-based APIs to support Students, Faculty, and Admin workflows reliably."
-    },
-    "architecture": "Express.js backend, PostgreSQL with normalized schemas, clear role-based routing and validation middleware.",
-    "challenges": ["Designing a BCNF-like normalized schema that supports role-based workflows", "Implementing transactional operations and validation across modules"],
-    "learnings": "Database normalization practices, API design for role-based systems, and validation pipelines.",
-    "tech": ["Node.js", "Express.js", "PostgreSQL", "SQL"],
-    "category": ["backend", "databases", "projects"],
-    "keywords": ["university", "management", "postgresql", "role-based", "rbac", "api", "express", "database", "normalization"]
+    "tech": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Gemini API",
+      "Groq API",
+      "GitHub API",
+      "Markdown"
+    ],
+    "category": [
+      "frontend",
+      "backend",
+      "ai",
+      "projects"
+    ],
+    "keywords": [
+      "portfolio",
+      "ai assistant",
+      "react",
+      "vite",
+      "express",
+      "markdown",
+      "gemini",
+      "groq",
+      "handbook",
+      "leetcode",
+      "github"
+    ],
+    "level": "personal",
+    "links": {
+      "github": "https://github.com/deepmehta04/intelligent-systems-portfolio",
+      "live": "https://deepmehta-dev.vercel.app"
+    }
   },
   {
     "id": "github-analyzer",
     "title": "GitHub Project Analyzer",
     "shortDescription": "GitHub analytics dashboard that aggregates repository metadata using the GitHub REST API and visualizes language usage, repository popularity, and project statistics.",
-    "tags": ["Backend", "APIs", "Visualization", "GitHub"],
+    "tags": [
+      "Backend",
+      "APIs",
+      "Visualization",
+      "GitHub"
+    ],
     "status": "Complete",
     "featured": false,
     "overview": {
@@ -100,10 +398,37 @@
       "solution": "Built an analytics dashboard using Express.js that consumes GitHub REST APIs, aggregates repository data, and visualizes developer statistics using Chart.js."
     },
     "architecture": "Express backend consuming GitHub REST APIs, EJS-templated views, Chart.js for data visualization.",
-    "challenges": ["Handling GitHub API rate limits with pagination and caching", "Designing clean visualizations for small datasets"],
+    "challenges": [
+      "Handling GitHub API rate limits with pagination and caching",
+      "Designing clean visualizations for small datasets"
+    ],
     "learnings": "API integration patterns, rate limit handling strategies, and data visualization basics.",
-    "tech": ["Node.js", "Express.js", "Axios", "EJS", "Chart.js", "GitHub REST API"],
-    "category": ["backend", "devops", "projects"],
-    "keywords": ["github", "analytics", "api", "visualization", "dashboard", "metrics", "chart", "ejs"]
+    "tech": [
+      "Node.js",
+      "Express.js",
+      "Axios",
+      "EJS",
+      "Chart.js",
+      "GitHub REST API"
+    ],
+    "category": [
+      "backend",
+      "devops",
+      "projects"
+    ],
+    "keywords": [
+      "github",
+      "analytics",
+      "api",
+      "visualization",
+      "dashboard",
+      "metrics",
+      "chart",
+      "ejs"
+    ],
+    "level": "personal",
+    "links": {
+      "github": "https://github.com/deepmehta04/github-analyzer"
+    }
   }
 ]
