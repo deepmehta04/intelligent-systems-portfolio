@@ -1,4 +1,9 @@
 {
+  "discover": {
+    "enabled": true,
+    "owner": "deepmehta04",
+    "topic": "portfolio-project"
+  },
   "projects": [
     {
       "slug": "resyntha",
