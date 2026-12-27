@@ -1,0 +1,50 @@
+# Copy to <project-repo>/.github/workflows/portfolio-sync.yml
+#
+# On every push to the default branch that touches portfolio.json or its cover
+# image, this checks the file is sane and tells the portfolio site to refresh,
+# so your change is live in seconds instead of after the cache expires.
+#
+# One-time setup in the project repo (Settings -> Secrets and variables -> Actions):
+#   PORTFOLIO_REFRESH_URL    e.g. https://deepmehta-dev.vercel.app/api/projects/refresh
+#   PORTFOLIO_REFRESH_TOKEN  same value as PROJECTS_REFRESH_TOKEN on the portfolio's server
+# If the secrets are missing, the refresh step is skipped and the site simply
+# picks the change up when its cache expires (default 1 hour).
+name: Sync portfolio
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - portfolio.json
+      - docs/portfolio-*
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate portfolio.json
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const p = JSON.parse(fs.readFileSync('portfolio.json', 'utf8'));
+          const errors = [];
+          if (!p.title) errors.push('title is required');
+          if (!p.shortDescription) errors.push('shortDescription is required');
+          if (/\bTODO\b/.test(JSON.stringify(p))) errors.push('unfinished TODO placeholders remain');
+          const img = p.images && p.images.thumbnail;
+          if (img && !/^(https?:|\/)/.test(img) && !fs.existsSync(img)) errors.push('thumbnail not found in repo: ' + img);
+          if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+          console.log('portfolio.json OK' + (p.draft ? ' (draft: hidden on the live site)' : ''));
+          JS
+
+      - name: Refresh portfolio site
+        env:
+          URL: ${{ secrets.PORTFOLIO_REFRESH_URL }}
+          TOKEN: ${{ secrets.PORTFOLIO_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then echo "Refresh secrets not set; skipping."; exit 0; fi
+          sleep 10   # let GitHub's raw CDN pick up the new commit
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" "$URL"

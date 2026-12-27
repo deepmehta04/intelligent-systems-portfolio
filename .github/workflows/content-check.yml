@@ -1,0 +1,25 @@
+name: Content check
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Unit tests (project loader, schema, refresh)
+        run: node --test projectMetadata.test.mjs
+      - name: Validate local project data
+        run: node scripts/validate-portfolio.mjs
+      - name: Validate each project repo's portfolio.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/validate-portfolio.mjs --remote

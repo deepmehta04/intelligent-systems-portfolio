@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portfolio project (portfolio.json)",
+  "description": "Put this file at the root of a project repo. The portfolio site reads it from the default branch.",
+  "type": "object",
+  "required": ["title", "shortDescription"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "URL slug. Defaults to the repo name." },
+    "shortDescription": { "type": "string", "minLength": 1, "description": "One or two sentences shown on the project card." },
+    "draft": { "type": "boolean", "description": "true = hidden on the live site (visible on preview deployments)." },
+    "private": { "type": "boolean", "description": "Client or closed-source work: no GitHub link expected." },
+    "featured": { "type": "boolean" },
+    "priority": { "type": "number", "description": "Lower number is shown first." },
+    "status": { "enum": ["In Development", "Live", "Active", "Completed", "Complete", "Prototype", "Archived"] },
+    "level": { "enum": ["personal", "prototype", "production", "client"] },
+    "role": { "type": "string" },
+    "team": { "type": "string", "description": "e.g. \"Team of 4\"" },
+    "period": { "type": "string", "description": "e.g. \"Aug 2026 - Present\"" },
+    "startDate": { "type": ["string", "null"] },
+    "endDate": { "type": ["string", "null"] },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "tech": { "type": "array", "items": { "type": "string" } },
+    "images": {
+      "type": "object",
+      "properties": {
+        "thumbnail": { "type": ["string", "null"], "description": "Repo-relative path (docs/portfolio-cover.png), a /path in the portfolio's public/ folder, or a full URL." },
+        "hero": { "type": ["string", "null"] }
+      }
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "github": { "type": ["string", "null"], "format": "uri" },
+        "demo": { "type": ["string", "null"], "format": "uri" },
+        "blog": { "type": ["string", "null"], "format": "uri" }
+      }
+    },
+    "overview": {
+      "type": "object",
+      "properties": { "problem": { "type": "string" }, "solution": { "type": "string" } }
+    },
+    "details": {
+      "type": "object",
+      "properties": {
+        "architecture": { "type": "string" },
+        "technicalChallenges": { "type": "array", "items": { "type": "string" } },
+        "learnings": { "type": "string" }
+      }
+    },
+    "futureImprovements": { "type": "array", "items": { "type": "string" } }
+  }
+}
